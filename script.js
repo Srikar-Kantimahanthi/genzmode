@@ -15,6 +15,7 @@ function createProductCard(product) {
   card.className = "product-card";
 
   card.dataset.product = product.id;
+  card.dataset.handle = product.shopifyHandle || "";
 
 
   // Generate colour swatches
@@ -145,7 +146,7 @@ function createProductCard(product) {
       </div>
 
       <h3 class="product-title">
-        ${product.title}
+        ${product.shopifyHandle ? `<a href="product.html?handle=${encodeURIComponent(product.shopifyHandle)}">${product.title}</a>` : product.title}
       </h3>
 
 

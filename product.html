@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GENZMODE Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body class="gm-product-page">
+  <div class="gm-announcement-bar" role="status">Complimentary delivery on orders above ₹2,999</div>
+  <nav class="navbar gm-simple-nav">
+    <a class="logo" href="index.html">genzmode</a>
+    <a class="gm-back-link" href="index.html#collection">Back to collection</a>
+  </nav>
+
+  <main class="gm-product-shell">
+    <section class="gm-product-gallery" aria-label="Product gallery">
+      <div class="gm-product-main-image-wrap">
+        <img id="gmProductMainImage" alt="">
+      </div>
+      <div id="gmProductThumbnails" class="gm-product-thumbnails"></div>
+    </section>
+
+    <section class="gm-product-info" aria-live="polite">
+      <p id="gmProductType" class="gm-product-kicker"></p>
+      <h1 id="gmProductTitle">Loading product</h1>
+      <p id="gmProductPrice" class="gm-product-price"></p>
+      <p id="gmProductStatus" class="gm-product-status"></p>
+
+      <div id="gmOptionGroups" class="gm-option-groups"></div>
+
+      <div class="gm-product-quantity">
+        <span>Quantity</span>
+        <div>
+          <button type="button" id="gmQtyDecrease" aria-label="Decrease quantity">−</button>
+          <output id="gmQuantity">1</output>
+          <button type="button" id="gmQtyIncrease" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <button type="button" id="gmAddToCart" class="gm-primary-action" disabled>Add to Cart</button>
+      <p id="gmProductError" class="gm-product-error" role="alert"></p>
+
+      <details class="gm-product-description" open>
+        <summary>Description</summary>
+        <div id="gmProductDescription"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="responsive.js" defer></script>
+  <script src="product.js" defer></script>
+</body>
+</html>

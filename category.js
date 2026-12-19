@@ -582,6 +582,7 @@ function createProductCard(product) {
 
   card.className =
     "category-product-card";
+  card.dataset.handle = product.shopifyHandle || "";
 
 
   const saleBadge =
@@ -683,7 +684,7 @@ function createProductCard(product) {
       </div>
 
       <h3>
-        ${product.title}
+        ${product.shopifyHandle ? `<a href="product.html?handle=${encodeURIComponent(product.shopifyHandle)}">${product.title}</a>` : product.title}
       </h3>
 
       <div class="product-rating">

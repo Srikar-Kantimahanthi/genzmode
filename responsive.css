@@ -6,6 +6,39 @@
   --gm-cream: #f7f1e8;
 }
 
+:root {
+  --luxury-truffle: #2b1b17;
+  --luxury-espresso: #17100e;
+  --luxury-champagne: #e8c98a;
+  --luxury-ivory: #fffaf1;
+  --luxury-muted: #b7a995;
+  --luxury-border: rgba(232, 201, 138, 0.28);
+  --luxury-serif: "Playfair Display", Georgia, serif;
+  --luxury-sans: "DM Sans", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--luxury-sans);
+}
+
+.navbar,
+.gm-announcement-bar {
+  background: var(--luxury-espresso) !important;
+}
+
+.gm-announcement-bar {
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.collection-section,
+.category-page,
+.category-main,
+main {
+  background: var(--luxury-ivory);
+  color: #2a211e;
+}
+
 * {
   min-width: 0;
 }
@@ -323,5 +356,221 @@ canvas {
   [id*="ProductGrid"],
   [id*="productGrid"] {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+.gm-simple-nav {
+  justify-content: space-between;
+}
+
+.gm-back-link {
+  color: var(--luxury-champagne);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gm-product-page {
+  background: var(--luxury-ivory);
+  color: #2a211e;
+}
+
+.gm-product-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  gap: 56px;
+  background: var(--luxury-ivory);
+}
+
+.gm-product-main-image-wrap {
+  aspect-ratio: 4 / 5;
+  background: #eee8df;
+  overflow: hidden;
+}
+
+.gm-product-main-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gm-product-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(5, 72px);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gm-product-thumbnails button {
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 1px solid #d6cabc;
+  background: #eee8df;
+  overflow: hidden;
+}
+
+.gm-product-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gm-product-info {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+}
+
+.gm-product-kicker {
+  color: #7d6758;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.gm-product-info h1 {
+  margin: 10px 0;
+  font-family: var(--luxury-serif);
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 500;
+  line-height: .95;
+}
+
+.gm-product-price {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.gm-product-status {
+  min-height: 20px;
+  color: #77685d;
+  font-size: 13px;
+}
+
+.gm-option-groups {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.gm-option-group p {
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.gm-option-group div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gm-option-group button {
+  min-width: 48px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #b9aa99;
+  background: transparent;
+  color: #2a211e;
+}
+
+.gm-option-group button.selected {
+  border-color: var(--luxury-truffle);
+  background: var(--luxury-truffle);
+  color: var(--luxury-ivory);
+}
+
+.gm-product-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gm-product-quantity div {
+  display: grid;
+  grid-template-columns: 40px 44px 40px;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #b9aa99;
+}
+
+.gm-product-quantity button {
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #2a211e;
+}
+
+.gm-primary-action {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: var(--luxury-truffle);
+  color: var(--luxury-champagne);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.gm-primary-action:disabled {
+  opacity: .55;
+}
+
+.gm-product-error {
+  color: #8a2d23;
+  font-size: 13px;
+}
+
+.gm-product-description {
+  margin-top: 24px;
+  border-top: 1px solid #d4c7b7;
+  border-bottom: 1px solid #d4c7b7;
+  padding: 16px 0;
+}
+
+.gm-product-description summary {
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .gm-simple-nav {
+    padding: 0 16px !important;
+  }
+
+  .gm-back-link {
+    max-width: 120px;
+    text-align: right;
+  }
+
+  .gm-product-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0 0 60px;
+  }
+
+  .gm-product-info {
+    position: static;
+    padding: 0 16px;
+  }
+
+  .gm-product-info h1 {
+    font-size: 42px;
+  }
+
+  .gm-product-thumbnails {
+    grid-template-columns: repeat(5, 58px);
+    padding: 0 16px;
   }
 }
