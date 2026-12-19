@@ -90,4 +90,48 @@
   ensureMenuButton();
 
   mobileQuery.addEventListener?.("change", ensureMenuButton);
+
+  if (document.querySelector("main") && !document.querySelector(".gm-luxury-footer")) {
+    const footer = document.createElement("footer");
+    footer.className = "gm-luxury-footer";
+    footer.innerHTML = `
+      <div class="gm-footer-brand">
+        <a href="index.html">genzmode</a>
+        <p>Contemporary fashion for women who define their own style.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="index.html#collection">New Arrivals</a>
+        <a href="category.html?category=mini">Dresses</a>
+        <a href="category.html?category=tshirts">T-shirts</a>
+      </div>
+      <div>
+        <h2>Information</h2>
+        <a href="about.html">About GENZMODE</a>
+        <a href="policies.html">Policies</a>
+        <a href="auth.html">My Account</a>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <small>© ${new Date().getFullYear()} GENZMODE</small>`;
+    document.body.appendChild(footer);
+  }
+
+  if (document.body.contains(document.getElementById("categories")) &&
+      !document.querySelector(".gm-editorial")) {
+    const editorial = document.createElement("section");
+    editorial.className = "gm-editorial";
+    editorial.innerHTML = `
+      <div class="gm-editorial-copy">
+        <p>THE GENZMODE EDIT</p>
+        <h2>Designed for your moment.</h2>
+        <span>Modern silhouettes, considered details and everyday confidence.</span>
+        <a href="category.html?category=mini">Explore the collection</a>
+      </div>
+      <div class="gm-editorial-image" aria-hidden="true"></div>`;
+    document.querySelector("main")?.appendChild(editorial);
+  }
 })();
