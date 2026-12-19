@@ -508,6 +508,62 @@ canvas {
   }
 }
 
+/* Shared luxury presentation for supporting storefront pages */
+.auth-wrapper {
+  min-height: calc(100vh - 30px) !important;
+  background: #f7f1e8 !important;
+  padding: 56px 20px !important;
+}
+
+.auth-card {
+  max-width: 980px;
+  min-height: 620px;
+  border: 1px solid rgba(43,27,23,.18) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 70px rgba(43,27,23,.12) !important;
+  overflow: hidden;
+}
+
+.form-side {
+  background: #fffaf3 !important;
+}
+
+.visual-side {
+  background: #2b1b17 !important;
+}
+
+.policies-content,
+.about-content,
+.about-hero,
+.policies-hero {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-page main,
+.policies-page main {
+  background: #fffaf3;
+}
+
+@media (max-width: 767px) {
+  .auth-wrapper {
+    padding: 24px 14px !important;
+  }
+
+  .auth-card {
+    min-height: 0;
+  }
+
+  .policies-content,
+  .about-content,
+  .about-hero,
+  .policies-hero {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
 .gm-simple-nav {
   justify-content: space-between;
 }
