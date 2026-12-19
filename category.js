@@ -2517,14 +2517,26 @@ categoryQuickView
         // =========================================
 
         else {
-
-          shopifyCart =
-            await addToExistingShopifyCart(
-              shopifyCartId,
-              selectedShopifyVariant.id,
-              1
+          try {
+            shopifyCart =
+              await addToExistingShopifyCart(
+                shopifyCartId,
+                selectedShopifyVariant.id,
+                1
+              );
+          } catch (error) {
+            console.warn(
+              "Stored Shopify cart could not be used; creating a replacement cart.",
+              error
             );
-
+            localStorage.removeItem("genzmodeShopifyCartId");
+            localStorage.removeItem("genzmodeShopifyCheckoutUrl");
+            shopifyCart =
+              await createShopifyCart(
+                selectedShopifyVariant.id,
+                1
+              );
+          }
         }
 
 

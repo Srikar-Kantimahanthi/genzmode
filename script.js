@@ -1313,7 +1313,8 @@ async function addToShopifyCart(variant, quantity = 1) {
 
   if (existingCartId) {
 
-    const mutation = `
+    try {
+      const mutation = `
       mutation cartLinesAdd(
         $cartId: ID!,
         $lines: [CartLineInput!]!
@@ -1336,29 +1337,39 @@ async function addToShopifyCart(variant, quantity = 1) {
       }
     `;
 
-    const data =
-      await genzmodeShopifyRequest(
-        mutation,
-        {
-          cartId: existingCartId,
-          lines: [
-            {
-              merchandiseId: variant.id,
-              quantity: quantity
-            }
-          ]
-        }
-      );
+      const data =
+        await genzmodeShopifyRequest(
+          mutation,
+          {
+            cartId: existingCartId,
+            lines: [
+              {
+                merchandiseId: variant.id,
+                quantity: quantity
+              }
+            ]
+          }
+        );
 
-    const result = data.cartLinesAdd;
+      const result = data.cartLinesAdd;
 
-    if (result.userErrors?.length) {
-      throw new Error(
-        result.userErrors[0].message
+      if (result.userErrors?.length) {
+        throw new Error(
+          result.userErrors[0].message
+        );
+      }
+
+      if (result.cart) {
+        return result.cart;
+      }
+    } catch (error) {
+      console.warn(
+        "Stored Shopify cart could not be used; creating a replacement cart.",
+        error
       );
+      localStorage.removeItem("genzmodeShopifyCartId");
+      localStorage.removeItem("genzmodeShopifyCheckoutUrl");
     }
-
-    return result.cart;
   }
 
   // =========================================
